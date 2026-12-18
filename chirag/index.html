@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag — download</title>
+<link rel="icon" href="icon.png">
+<style>
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: #f7f4ec; color: #2b2720; display: grid; place-items: center; min-height: 100vh; }
+  main { max-width: 520px; padding: 40px 28px; text-align: center; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { margin: 16px 0 4px; font-size: 34px; }
+  p { color: #6f675a; line-height: 1.55; }
+  a.btn { display: inline-block; margin: 18px 0 8px; padding: 14px 26px; border-radius: 14px; background: #1f8a5b; color: #fff; text-decoration: none; font-weight: 600; }
+  a.btn:hover { background: #18734b; }
+  .small { font-size: 14px; }
+  ol { text-align: left; color: #4a443a; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <h1>Chirag</h1>
+  <p>English words &amp; Azerbaijani law — on your desktop.</p>
+  <a class="btn" id="dl" href="Chirag-Setup-3.4.0.exe">Download for Windows</a>
+  <p class="small" id="ver">Version 3.4.0 · installs once, then updates itself</p>
+  <ol class="small">
+    <li>Run the downloaded <b>Chirag-Setup</b> file.</li>
+    <li>If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b> (the app is not code-signed).</li>
+    <li>From then on Chirag updates itself — look for <b>Restart and update</b> in the sidebar.</li>
+  </ol>
+</main>
+<script>
+  // keep the button pointing at the newest installer listed in latest.yml
+  fetch('latest.yml', { cache: 'no-store' }).then(r => r.text()).then(t => {
+    const v = (t.match(/^version:\s*(.+)$/m) || [])[1], f = (t.match(/^path:\s*(.+)$/m) || [])[1];
+    if (v && f) { document.getElementById('dl').href = f.trim(); document.getElementById('ver').textContent = 'Version ' + v.trim() + ' · installs once, then updates itself'; }
+  }).catch(() => {});
+</script>
+</body>
+</html>
